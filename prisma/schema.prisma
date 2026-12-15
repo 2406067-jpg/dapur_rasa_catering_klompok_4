@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model menus {
+  id              String         @id @db.VarChar(30)
+  name            String         @db.VarChar(120)
+  description     String         @db.Text
+  category        menus_category
+  pricePerPortion Int
+  minOrder        Int
+  imageUrl        String         @db.VarChar(500)
+  isActive        Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @default(now())
+  order_items     order_items[]
+
+  @@index([category])
+  @@index([isActive])
+}
+
+model order_items {
+  id           String  @id @db.VarChar(30)
+  orderId      String  @db.VarChar(30)
+  menuId       String  @db.VarChar(30)
+  quantity     Int
+  unitPrice    Int
+  subtotal     Int
+  specialNotes String? @db.VarChar(300)
+  menus        menus   @relation(fields: [menuId], references: [id])
+  orders       orders  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([menuId])
+  @@index([orderId])
+}
+
+model orders {
+  id              String        @id @db.VarChar(30)
+  code            String        @unique @db.VarChar(40)
+  userId          String        @db.VarChar(30)
+  deliveryDate    DateTime
+  deliveryAddress String        @db.VarChar(300)
+  deliveryNote    String?       @db.VarChar(300)
+  status          orders_status @default(MENUNGGU_KONFIRMASI)
+  totalPrice      Int
+  dpProofUrl      String?       @db.VarChar(500)
+  dpNote          String?       @db.VarChar(300)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @default(now())
+  order_items     order_items[]
+  users           users         @relation(fields: [userId], references: [id])
+
+  @@index([deliveryDate])
+  @@index([status])
+  @@index([userId])
+}
+
+model users {
+  id           String     @id @db.VarChar(30)
+  name         String     @db.VarChar(100)
+  email        String     @unique
+  passwordHash String
+  role         users_role @default(CUSTOMER)
+  phone        String?    @db.VarChar(30)
+  address      String?    @db.VarChar(255)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @default(now())
+  orders       orders[]
+
+  @@index([role])
+}
+
+enum menus_category {
+  HARIAN
+  PRASMANAN
+  NASI_BOX
+}
+
+enum users_role {
+  ADMIN
+  CUSTOMER
+}
+
+enum orders_status {
+  MENUNGGU_KONFIRMASI
+  DIPROSES
+  DIKIRIM
+  SELESAI
+}
