@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Design Tokens / Variables
+   ========================================================================== */
 :root {
   --bg: #faf8f5;
   --ink: #1f2937;
@@ -10,6 +13,9 @@
   --line: #e7e2da;
 }
 
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
 body {
   background: var(--bg);
   color: var(--ink);
@@ -21,6 +27,9 @@ body {
   font-family: Georgia, "Times New Roman", serif;
 }
 
+/* ==========================================================================
+   Layout & Surface Components
+   ========================================================================== */
 .container-shell {
   width: min(1200px, calc(100% - 2rem));
   margin-inline: auto;
@@ -33,6 +42,20 @@ body {
   box-shadow: 0 1px 2px rgba(31, 41, 55, 0.04);
 }
 
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -46,31 +69,49 @@ body {
   cursor: pointer;
   border: 1px solid transparent;
 }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.btn-primary { background: var(--brand); color: white; }
-.btn-primary:hover:not(:disabled) { background: var(--brand-dark); }
-.btn-outline { background: white; border-color: #d6d3d1; color: #374151; }
-.btn-outline:hover:not(:disabled) { background: #fafaf9; border-color: #a8a29e; }
-.btn-danger { background: #dc2626; color: white; }
-.btn-danger:hover:not(:disabled) { background: #b91c1c; }
-.btn-sm { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
 
-.input {
-  width: 100%;
-  border: 1px solid #d6d3d1;
-  border-radius: 10px;
-  padding: 0.65rem 0.85rem;
-  font-size: 0.92rem;
-  background: #fff;
-  color: #1f2937;
-  outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
-.input:focus {
-  border-color: #d97706;
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+
+.btn-primary {
+  background: var(--brand);
+  color: #ffffff;
 }
-.input::placeholder { color: #9ca3af; }
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-dark);
+}
+
+.btn-outline {
+  background: #ffffff;
+  border-color: #d6d3d1;
+  color: #374151;
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: #fafaf9;
+  border-color: #a8a29e;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
 .label {
   display: block;
   font-size: 0.85rem;
@@ -78,26 +119,165 @@ body {
   color: #374151;
   margin-bottom: 0.35rem;
 }
-.field-error { color: #dc2626; font-size: 0.78rem; margin-top: 0.3rem; }
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 0.75rem 0.75rem; text-align: left; vertical-align: top; }
-th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: #6b7280; border-bottom: 1px solid var(--line); background: #fcfaf7; }
-td { border-bottom: 1px solid #f0ece7; font-size: 0.9rem; }
 
+.input {
+  width: 100%;
+  border: 1px solid #d6d3d1;
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.92rem;
+  background: #ffffff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.field-error {
+  color: #dc2626;
+  font-size: 0.78rem;
+  margin-top: 0.3rem;
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  background: #fcfaf7;
+}
+
+td {
+  border-bottom: 1px solid #f0ece7;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Mascot Animations
+   ========================================================================== */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes wave-hand {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(18deg);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(14deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-18px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@keyframes blink-eye {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 3.6s ease-in-out infinite;
+}
+
+.animate-wave-hand {
+  transform-origin: 158px 138px;
+  animation: wave-hand 2.8s ease-in-out infinite;
+}
+
+.animate-steam-1 {
+  animation: steam-rise 2.4s ease-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steam-rise 2.4s ease-out 0.8s infinite;
+}
+
+.animate-steam-3 {
+  animation: steam-rise 2.4s ease-out 1.6s infinite;
+}
+
+.animate-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink-eye 4.5s infinite;
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
 @media print {
-  .no-print { display: none !important; }
-  body { background: white; }
-  .card { box-shadow: none; }
-  .container-shell { width: 100%; max-width: none; }
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .card {
+    box-shadow: none;
+  }
+
+  .container-shell {
+    width: 100%;
+    max-width: none;
+  }
 }
